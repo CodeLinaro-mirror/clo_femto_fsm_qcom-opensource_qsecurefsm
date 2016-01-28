@@ -35,6 +35,7 @@ QSECUREFSM Sample/Test Client app.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include <stdbool.h>
 #include <unistd.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -90,19 +91,19 @@ key_str_t _key_1024_fsm99xx = {
 	1024,
 
 	/* n */
-	"9ec4d483330916b69eee4e9b7614eafc4fbf60e74b5127a3ff5bd9d48c7ecf8418d94d1e60388b"
-	"b68546f8bc92deb1974b9def6748fbb4ec93029ea8b7bea36f61c5c6aeedfd512a0f765846fad5"
-	"edacb08c3d75cf1d43b48b394c94323c3f3e9ba6612f93fe2900134217433afb088b5ca33fc4e6"
-	"b270194df077d2b6592743",
+	"9EC4D483330916B69EEE4E9B7614EAFC4FBF60E74B5127A3FF5BD9D48C7ECF8418D94D1E60388B"
+	"B68546F8BC92DEB1974B9DEF6748FBB4EC93029EA8B7BEA36F61C5C6AEEDFD512A0F765846FAD5"
+	"EDACB08C3D75CF1D43B48B394C94323C3F3E9BA6612F93FE2900134217433AFB088B5CA33FC4E6"
+	"B270194DF077D2B6592743",
 
 	/* e */
 	"",
 
 	/* d */
-	"1a76236b332c2e73c527b7c493ae272a0d4a90268c8d869b5539f9a36cbfcd40aecee22fbab417"
-	"4916367eca187a72ee8c9a529136d49e276dd5c51c1e9fc5e7a265f1af6d27e7a03311664cecdf"
-	"4ee6230f59e1b4c5a0cf754334ae7b2ceccefc65b1ddee61319b76070f722795929e3d1868f89d"
-	"c2b2ddf480220df2a8368f",
+	"1A76236B332C2E73C527B7C493AE272A0D4A90268C8D869B5539F9A36CBFCD40AECEE22FBAB417"
+	"4916367ECA187A72EE8C9A529136D49E276DD5C51C1E9FC5E7A265F1AF6D27E7A03311664CECDF"
+	"4EE6230F59E1B4C5A0CF754334AE7B2CECCEFC65B1DDEE61319B76070F722795929E3D1868F89D"
+	"C2B2DDF480220DF2A8368F",
 
 	/* pad */
 	""
@@ -110,6 +111,7 @@ key_str_t _key_1024_fsm99xx = {
 
 key_str_t _key_2048_fsm99xx = {
 	2048,
+
 	/* n */
 	"DEF570D66EA5CE366979768A42017B6706FD0525AD8EC90FDA187205F192F307976FFCCF5D1589"
 	"D0DAA9C81958D188FC02AA8536C624B5482A6E6EAFF6F612C53D3490E4B3EE0D7889A6D82910BD"
@@ -118,8 +120,10 @@ key_str_t _key_2048_fsm99xx = {
 	"28625A88A7A02333A0E2066E93B21A339810652E11881FE8852CE86F2C698CBEF24AC769287BED"
 	"863BFC39E9091A7523EF826BF632F073C2606AD59119F689112D380D033ADDA88951E416E87675"
 	"727F8678387E14E80AD4A2DCC964D29E1D061049E1CD",
+
 	/* e */
 	"",
+
 	/* d */
 	"8E2C9712B62616F44D97FDC63646F9A8FE24D4666D6132C75FFCDCA0FBA608419C08F67E48CE56"
 	"3E8F615ACF06FB3ECDECE94DDF5AC4C7B0C815F9914DFB26870DFB7A35CCA30D8602C918E83EDB"
@@ -128,6 +132,7 @@ key_str_t _key_2048_fsm99xx = {
 	"CA13D82E9EAA6141445675C667BFF335BAD8C72D07226FBFE70DF21D0557D4261A35C27DD0EF72"
 	"36E367BFE1B4C4C81EC04E3429EB67ABBB43E722DABB6423F8B5A86E27B952D8940CBE5D437BDF"
 	"028FB6517B59A47EBAE040D9E0293D546BF30DCEABE1",
+
 	/* pad */
 	""
 };
@@ -135,26 +140,29 @@ key_str_t _key_2048_fsm99xx = {
 
 key_str_t _key_1024_fsm90xx = {
 	1024,
+
 	/* n */
-	"a56e4a0e701017589a5187dc7ea841d156f2ec0e36ad52a44dfeb1e61f7ad991d8c51056ffedb"
-	"162b4c0f283a12a88a394dff526ab7291cbb307ceabfce0b1dfd5cd9508096d5b2b8b6df5d671"
-	"ef6377c0921cb23c270a70e2598e6ff89d19f105acc2d3f0cb35f29280e1386b6f64c4ef22e1e"
-	"1f20d0ce8cffb2249bd9a2137",
+	"9EC4D483330916B69EEE4E9B7614EAFC4FBF60E74B5127A3FF5BD9D48C7ECF8418D94D1E60388B"
+	"B68546F8BC92DEB1974B9DEF6748FBB4EC93029EA8B7BEA36F61C5C6AEEDFD512A0F765846FAD5"
+	"EDACB08C3D75CF1D43B48B394C94323C3F3E9BA6612F93FE2900134217433AFB088B5CA33FC4E6"
+	"B270194DF077D2B6592743",
 
 	/* e */
-	"10001",
+	"3",
 
 	/* d */
-	"33a5042a90b27d4f5451ca9bbbd0b44771a101af884340aef9885f2a4bbe92e894a724ac3c568"
-	"c8f97853ad07c0266c8c6a3ca0929f1e8f11231884429fc4d9ae55fee896a10ce707c3ed7e734"
-	"e44727a39574501a532683109c2abacaba283c31b4bd2f53c3ee37e352cee34f9e503bd80c062"
-	"2ad79c6dcee883547c6a3b325",
+	"1A76236B332C2E73C527B7C493AE272A0D4A90268C8D869B5539F9A36CBFCD40AECEE22FBAB417"
+	"4916367ECA187A72EE8C9A529136D49E276DD5C51C1E9FC5E7A265F1AF6D27E7A03311664CECDF"
+	"4EE6230F59E1B4C5A0CF754334AE7B2CECCEFC65B1DDEE61319B76070F722795929E3D1868F89D"
+	"C2B2DDF480220DF2A8368F",
+
 	/*pad */
-	"000000000000"
+	""
 };
 
 key_str_t _key_2048_fsm90xx = {
 	2048,
+
 	/* n */
 	"DEF570D66EA5CE366979768A42017B6706FD0525AD8EC90FDA187205F192F307976FFCCF5D1589"
 	"D0DAA9C81958D188FC02AA8536C624B5482A6E6EAFF6F612C53D3490E4B3EE0D7889A6D82910BD"
@@ -163,8 +171,10 @@ key_str_t _key_2048_fsm90xx = {
 	"28625A88A7A02333A0E2066E93B21A339810652E11881FE8852CE86F2C698CBEF24AC769287BED"
 	"863BFC39E9091A7523EF826BF632F073C2606AD59119F689112D380D033ADDA88951E416E87675"
 	"727F8678387E14E80AD4A2DCC964D29E1D061049E1CD",
+
 	/* e */
 	"10001",
+
 	/* d */
 	"8E2C9712B62616F44D97FDC63646F9A8FE24D4666D6132C75FFCDCA0FBA608419C08F67E48CE56"
 	"3E8F615ACF06FB3ECDECE94DDF5AC4C7B0C815F9914DFB26870DFB7A35CCA30D8602C918E83EDB"
@@ -173,6 +183,7 @@ key_str_t _key_2048_fsm90xx = {
 	"CA13D82E9EAA6141445675C667BFF335BAD8C72D07226FBFE70DF21D0557D4261A35C27DD0EF72"
 	"36E367BFE1B4C4C81EC04E3429EB67ABBB43E722DABB6423F8B5A86E27B952D8940CBE5D437BDF"
 	"028FB6517B59A47EBAE040D9E0293D546BF30DCEABE1",
+
 	/* pad */
 	"000000000000"
 };
@@ -343,12 +354,16 @@ int32_t test_ike_encrypt_key(void)
 	return ret;
 }
 
-int32_t test_ike_prov_key(void)
+int32_t test_ike_prov_key(bool key_in_fuse)
 {
 	int ret = 0;
 
-	memcpy((char *)(&(req.req_buf.c2.keybuf)),
+	if (key_in_fuse == false){
+		memcpy((char *)(&(req.req_buf.c2.keybuf)),
 			(char *)(ike_enc_key), ENC_KEY_SZ);
+	}
+	req.req_buf.c2.key_in_fuse = key_in_fuse;
+
 	ret = tre_ike_prov_rsa_key(&(req.req_buf.c2), &(rsp.ret_buf.r2));
 
 	if(!ret)
@@ -509,6 +524,8 @@ void print_menu_1(void)
 	LOGD("\t-------------------------------------------------------\n");
 	LOGD("\t 1 -> Use 1024 bit key\n");
 	LOGD("\t 2 -> Use 2048 bit key\n");
+	LOGD("\t 3 -> Use 1024 bit key in Fuse\n");
+	LOGD("\t 4 -> Use 2048 bit key in Fuse\n");
 	LOGD("\t 0 -> Exit\n");
 	LOGD("\t-------------------------------------------------------\n");
 
@@ -528,80 +545,145 @@ void print_menu_2(void)
 	LOGD("\t-------------------------------------------------------\n");
 }
 
+void print_menu_3(void)
+{
+	LOGD("\t-------------------------------------------------------\n");
+	LOGD("\t 1 -> Provision IKE Priv Key in IMEM\n");
+	LOGD("\t 2 -> Sign the given buffer using IKE priv keys\n");
+	LOGD("\t 3 -> Verify Signature for the given buffer using IKE public key\n");
+	LOGD("\t 4 -> Request MAC for root CA Certificate\n");
+	LOGD("\t 5 -> Verify root CA Certificate\n");
+	LOGD("\t 0 -> Exit\n");
+	LOGD("\t-------------------------------------------------------\n");
+}
 
 int main (int argc, char *argv[])
 {
 	int ret;
 	char option, cr_ret;
+	bool key_in_fuse = false;
 
 	while (1) {
-	  if ((target = get_target()) == BAD_TARGET)
-		exit(-1);
+		if ((target = get_target()) == BAD_TARGET)
+			exit(-1);
 
-	  print_menu_1();
-	  LOGD("\t Select an option to proceed: ");
-	  scanf("%c%c", &option,&cr_ret);
-	  LOGD("\nRESULTS OUTPUT\n");
-	  LOGD("*****************************************************\n");
-	  LOGD("You selected option %c. \n\n", option);
-	  switch(option) {
-		case '0':
-		  exit(0);
-		case '1':
-		  if (target == FSM99XX) {
-			_key = &(_key_1024_fsm99xx);
-		  }
-		  else if (target == FSM90XX) {
-			_key = &(_key_1024_fsm90xx);
-		  }
-		  break;
-		case '2':
-		  if (target == FSM99XX) {
-			_key = &(_key_2048_fsm99xx);
-		  }
-		  if (target == FSM90XX) {
-			_key = &(_key_2048_fsm90xx);
-		  }
-		  break;
-		default:
-		  LOGD("bad option %c\n", option);
-		  break;
-	  }
+		do {
+			print_menu_1();
+			_key = NULL;
+			LOGD("\t Select an option to proceed: ");
+			scanf("%c%c", &option,&cr_ret);
+			LOGD("\nRESULTS OUTPUT\n");
+			LOGD("************************************************\n\n");
+			LOGD("You selected option %c. \n\n", option);
+			switch(option) {
+			case '0':
+				exit(0);
+			case '1':
+				if (target == FSM99XX) {
+					_key = &(_key_1024_fsm99xx);
+				}
+				else if (target == FSM90XX) {
+					_key = &(_key_1024_fsm90xx);
+				}
+				break;
+			case '2':
+				if (target == FSM99XX) {
+					_key = &(_key_2048_fsm99xx);
+				}
+				if (target == FSM90XX) {
+					_key = &(_key_2048_fsm90xx);
+				}
+				break;
+			case '3':
+				if (target == FSM99XX) {
+					LOGD("Key in Fuse not supported for Trahira %c\n", option);
+				} else if (target == FSM90XX) {
+					key_in_fuse = true;
+					_key = &(_key_1024_fsm90xx);
+				}
+				break;
+			case '4':
+				if (target == FSM99XX) {
+					LOGD("Key in Fuse not supported for Trahira %c\n", option);
+				} else if (target == FSM90XX) {
+					key_in_fuse = true;
+					_key = &(_key_2048_fsm90xx);
+				}
+				break;
+			default:
+				LOGD("bad option %c\n", option);
+				break;
+			}
+		}while ((_key == NULL) && (key_in_fuse == false));
 
-	  do {
-		 print_menu_2();
-		 LOGD("\t Select an option to proceed: ");
-		 scanf("%c%c", &option,&cr_ret);
-		 LOGD("\nRESULTS OUTPUT\n");
-		 LOGD("*****************************************************\n");
-		 LOGD("You selected option %c. \n\n", option);
-		 switch(option) {
-		   case '0':
-			 break;
-		   case '1':
-			 ret = test_ike_encrypt_key();
-			 break;
-		   case '2':
-			 ret = test_ike_prov_key();
-			 break;
-		   case '3':
-			 ret = test_ike_sign();
-			 break;
-		   case '4':
-			 ret = test_ike_verify_sign();
-			 break;
-		   case '5':
-			 ret = test_ike_req_mac_for_root_cert();
-			 break;
-		   case '6':
-			 ret = test_ike_verify_root_cert();
-			 break;
-		   default:
-			 LOGD("bad option %c\n", option);
-			 break;
-		 }
-		 LOGD("*****************************************************\n\n");
-	  }while (option != '0');
+		if (key_in_fuse == false) {
+			do {
+				print_menu_2();
+				LOGD("\t Select an option to proceed: ");
+				scanf("%c%c", &option,&cr_ret);
+				LOGD("\nRESULTS OUTPUT\n");
+				LOGD("************************************************\n\n");
+				LOGD("You selected option %c. \n\n", option);
+				switch(option) {
+				case '0':
+					break;
+				case '1':
+					ret = test_ike_encrypt_key();
+					break;
+				case '2':
+					ret = test_ike_prov_key(false);
+					break;
+				case '3':
+					ret = test_ike_sign();
+					break;
+				case '4':
+					ret = test_ike_verify_sign();
+					break;
+				case '5':
+					ret = test_ike_req_mac_for_root_cert();
+					break;
+				case '6':
+					ret = test_ike_verify_root_cert();
+					break;
+				default:
+					LOGD("bad option %c\n", option);
+					break;
+				}
+				LOGD("************************************************\n\n");
+			}while (option != '0');
+		} else {
+			do {
+				print_menu_3();
+				LOGD("\t Select an option to proceed: ");
+				scanf("%c%c", &option, &cr_ret);
+				LOGD("\nRESULTS OUTPUT\n");
+				LOGD("************************************************\n\n");
+				LOGD("You selected option %c. \n\n", option);
+				switch (option) {
+				case '0':
+					break;
+				case '1':
+					ret = test_ike_prov_key(true);
+					break;
+				case '2':
+					ret = test_ike_sign();
+					break;
+				case '3':
+					ret = test_ike_verify_sign();
+					break;
+				case '4':
+					ret = test_ike_req_mac_for_root_cert();
+					break;
+				case '5':
+					ret = test_ike_verify_root_cert();
+					break;
+				default:
+					LOGD("bad option %c\n", option);
+					break;
+				}
+				LOGD("************************************************\n\n");
+			}while (option != '0');
+		}
 	};
 	return ret;
 }

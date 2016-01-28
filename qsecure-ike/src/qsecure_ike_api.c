@@ -35,6 +35,7 @@ QSECUREFSM Ike secure key management API
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include <stdbool.h>
 #include <unistd.h>
 #include <dirent.h>
 #include <fcntl.h>
