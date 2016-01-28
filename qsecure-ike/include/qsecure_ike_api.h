@@ -121,6 +121,8 @@ typedef struct {
 typedef struct {
 	/* buffer containing the encrypted key */
 	uint8_t 	keybuf[ENC_KEY_SZ];
+	/* flag to indicate the key is stored in fuse */
+	bool 	key_in_fuse;
 } tre_ike_prov_key_cmd_t;
 
 /* Response Structure - Prov Key*/
