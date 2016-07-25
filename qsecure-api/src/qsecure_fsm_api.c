@@ -406,7 +406,7 @@ int Qsecurefsm_send_service_cmd(void *send_buf, uint32_t sbuf_len,
 			/* Send dummy value, as so to be compatible with end to end architecture */
 			resp_buf = &dummy_resp;
 			rbuf_len = sizeof(dummy_resp);
-			buf_len = sbuf_len;
+			buf_len = sbuf_len + rbuf_len;
 			break;
 		default:
 			LOGE("Error: Unsupported CMD_ID %d",cmd_id);
