@@ -61,6 +61,24 @@ QSECUREFSM Sample/Test Client app.
 #define MAX_PATH_LEN		1024
 #define FUSE_JTAGID_MASK	0xFFFFF
 
+
+uint32_t strlcpy(char *dst, const char *src, size_t dstsize)
+{
+    uint32_t srclen = strlen(src);
+
+    if (srclen < dstsize)
+    {
+        memcpy(dst, src, srclen);
+        dst[srclen] = '\0';
+    }
+    else
+    {
+        memcpy(dst, src, dstsize-1);
+        dst[dstsize-1] = '\0';
+    }
+    return srclen;
+}
+
 typedef struct _key_str {
 	uint32_t nbits;
 	const char *n;
@@ -472,7 +490,7 @@ int32_t test_ike_req_mac_for_root_cert(void)
 	}
 
 	req.req_buf.c5.cert_len = strlen(cert) + 1;
-	strncpy((char *)(&req.req_buf.c5.certificate), cert, req.req_buf.c5.cert_len);
+	strlcpy((char *)(&req.req_buf.c5.certificate), cert, MAX_DATA_SIZE_BYTES);
 
 	ret = tre_ike_request_mac_for_CA_certificate(&req.req_buf.c5, &rsp.ret_buf.r5);
 
@@ -498,7 +516,7 @@ int32_t test_ike_verify_root_cert(void)
 	}
 
 	req.req_buf.c6.cert_len = strlen(cert) + 1;
-	strncpy((char *)(&req.req_buf.c6.certificate), cert, req.req_buf.c6.cert_len);
+	strlcpy((char *)(&req.req_buf.c6.certificate), cert, MAX_DATA_SIZE_BYTES);
 
 	req.req_buf.c6.mac_len = mac_info.mac_len;
 	memcpy(&req.req_buf.c6.mac, mac_info.mac, MAX_HASH_SIZE_BYTES);
@@ -571,7 +589,8 @@ int main (int argc, char *argv[])
 			print_menu_1();
 			_key = NULL;
 			LOGD("\t Select an option to proceed: ");
-			scanf("%c%c", &option,&cr_ret);
+			option = fgetc(stdin);
+			cr_ret = fgetc(stdin);
 			LOGD("\nRESULTS OUTPUT\n");
 			LOGD("************************************************\n\n");
 			LOGD("You selected option %c. \n\n", option);
@@ -620,7 +639,8 @@ int main (int argc, char *argv[])
 			do {
 				print_menu_2();
 				LOGD("\t Select an option to proceed: ");
-				scanf("%c%c", &option,&cr_ret);
+				option = fgetc(stdin);
+				cr_ret = fgetc(stdin);
 				LOGD("\nRESULTS OUTPUT\n");
 				LOGD("************************************************\n\n");
 				LOGD("You selected option %c. \n\n", option);
@@ -655,7 +675,8 @@ int main (int argc, char *argv[])
 			do {
 				print_menu_3();
 				LOGD("\t Select an option to proceed: ");
-				scanf("%c%c", &option, &cr_ret);
+				option = fgetc(stdin);
+				cr_ret = fgetc(stdin);
 				LOGD("\nRESULTS OUTPUT\n");
 				LOGD("************************************************\n\n");
 				LOGD("You selected option %c. \n\n", option);
