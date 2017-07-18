@@ -1,21 +1,16 @@
-#sources and intermediate files are separated
-vpath %.c $(SRCDIR)
+APPNAME := qsecure_ike_testApp
 
-QSECURE_IKE_CFLAGS := $(CFLAGS)
-QSECURE_IKE_CFLAGS += $(QCT_CFLAGS)
+DIRS := .
 
-CPPFLAGS   += -I$(SRCDIR)/../include
-QSECURE_IKE_CPPFLAGS := $(CPPFLAGS)
-QSECURE_IKE_CPPFLAGS += $(QCT_CPPFLAGS)
+CINCLUDE += -I$(SRCDIR)/../include
 
-QSECURE_IKE_LDLIBS := -lQsecureIkeApi -lpthread -lstdc++ -lQsecureFsmApi
+LIBS += -lQsecureIkeApi -lpthread -lstdc++ -lQsecureFsmApi
 
-LDFLAGS  += -L$(OBJDIR)/lib
+LIBDIRS  += -L$(OBJDIR_ROOT)/lib
 
-APP_NAME := qsecure_ike_testApp
-SRCLIST  := client_test_api.c
+INSTALLDIR := $(TESTINSTALL)
 
-all: $(APP_NAME)
+include $(MAKESDIR)/make.linux.apps
 
-$(APP_NAME): $(SRCLIST)
-	$(CC) $(QSECURE_IKE_CFLAGS) $(QSECURE_IKE_CPPFLAGS) $(LDFLAGS) -o $@ $^ $(QSECURE_IKE_LDLIBS)
+# TODO: Remove this override and fix code!
+CONLYFLAGS += -Wno-error=missing-prototypes

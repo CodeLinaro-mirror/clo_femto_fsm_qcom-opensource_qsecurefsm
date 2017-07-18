@@ -1,12 +1,8 @@
-
-OBJDIR_ROOT = $(OBJDIR)
-SRCDIR_ROOT = $(SRCDIR)
-LIBDIR = $(OBJDIR)/lib
-BINDIR = $(OBJDIR)/bin
+LIBNAME := libQsecureFsmApi.so
 
 CINCLUDE += -I$(SRCDIR)/include
-LDFLAGS  += -L$(OBJDIR)/lib
+LIBDIRS  += -L$(OBJDIR_ROOT)/lib
 
-LIBNAME := libQsecureFsmApi.so
+SYSROOT_INCFILES := $(wildcard $(SRCDIR)/include/*.h)
 
 include $(MAKESDIR)/make.linux.lib
