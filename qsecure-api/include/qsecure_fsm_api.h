@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2016, 2018, The Linux Foundation. All rights reserved.
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
  * met:
@@ -33,6 +33,8 @@ QSECUREFSM API
 enum QsecureFsm_command_id {
 	QSEECOM_FSM_IKE_REQ = 0x203,
 	QSEECOM_FSM_IKE_REQ_RSP = 0x204,
+	QSEECOM_FSM_IKE_SA_REQ = 0x503,
+	QSEECOM_FSM_IKE_SA_REQ_RSP = 0x504,
 };
 
 int Qsecurefsm_send_service_cmd(void *send_buf, uint32_t sbuf_len, void *resp_buf,

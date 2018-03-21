@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2016, 2018, The Linux Foundation. All rights reserved.
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
  * met:
@@ -51,11 +51,12 @@ QSECUREFSM Ike secure key management API
 #include "qsecure_ike_api.h"
 #include "qsecure_fsm_api.h"
 
-tre_ike_request_cmd_t qseeReq;
 
 int32_t tre_ike_encrypt_rsa_key(tre_ike_encrypt_key_cmd_t* req,
                                tre_ike_rsp_encrypt_key_cmd_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_ENCRYPT_PRIVATE_KEY;
@@ -72,6 +73,8 @@ int32_t tre_ike_encrypt_rsa_key(tre_ike_encrypt_key_cmd_t* req,
 int32_t tre_ike_prov_rsa_key(tre_ike_prov_key_cmd_t* req,
                              tre_ike_rsp_prov_key_cmd_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_PROV_KEY;
@@ -88,6 +91,8 @@ int32_t tre_ike_prov_rsa_key(tre_ike_prov_key_cmd_t* req,
 int32_t tre_ike_rsa_sign(tre_ike_sign_cmd_t* req,
                          tre_ike_rsp_sign_cmd_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_SIGN;
@@ -104,6 +109,8 @@ int32_t tre_ike_rsa_sign(tre_ike_sign_cmd_t* req,
 int32_t tre_ike_verify_rsa_signature(tre_ike_verify_sign_cmd_t* req,
                                      tre_ike_rsp_verify_sign_cmd_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_VERIFY_SIGN;
@@ -122,6 +129,8 @@ int32_t tre_ike_verify_rsa_signature(tre_ike_verify_sign_cmd_t* req,
 int32_t tre_ike_request_mac_for_CA_certificate(tre_ike_req_mac_cert_t* req,
                                                tre_ike_rsp_mac_cert_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_REQ_MAC_ROOT_CA_CERT;
@@ -139,6 +148,8 @@ int32_t tre_ike_request_mac_for_CA_certificate(tre_ike_req_mac_cert_t* req,
 int32_t tre_ike_verify_CA_certificate(tre_ike_verify_cert_t* req,
                                       tre_ike_rsp_verify_cert_t* rsp)
 {
+
+	tre_ike_request_cmd_t qseeReq = {0};
 	int ret = 0;
 
 	qseeReq.cmdId = QSEECOM_FSM_IKE_CMD_VERIFY_ROOT_CA_CERT;

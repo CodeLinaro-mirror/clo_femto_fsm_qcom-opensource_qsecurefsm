@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2016, 2018, The Linux Foundation. All rights reserved.
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
  * met:
@@ -383,6 +383,7 @@ int Qsecurefsm_send_service_cmd(void *send_buf, uint32_t sbuf_len,
 
 	switch(cmd_id) {
 		case QSEECOM_FSM_IKE_REQ_RSP:
+		case QSEECOM_FSM_IKE_SA_REQ_RSP:
 			if ( ((send_buf == NULL) || (sbuf_len == 0)) ||
 				 ((resp_buf == NULL) || (rbuf_len == 0)) )
 			{
@@ -396,6 +397,7 @@ int Qsecurefsm_send_service_cmd(void *send_buf, uint32_t sbuf_len,
 			/* Send dummy value, as so to be compatible with end to end architecture */
 			break;
 		case QSEECOM_FSM_IKE_REQ:
+		case QSEECOM_FSM_IKE_SA_REQ:
 			if ( (send_buf == NULL) || (sbuf_len == 0) ) {
 				LOGE("Error::Invalid input parameters: send_buf = 0x%p,"
 					"sbuf_len = %d",
