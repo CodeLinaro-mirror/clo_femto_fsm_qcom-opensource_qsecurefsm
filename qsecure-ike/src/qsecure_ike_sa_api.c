@@ -224,3 +224,23 @@ int32_t ike_sa_dec_payload(ike_sa_dec_payload_req_t* req, ike_sa_dec_payload_rsp
 	return ret;
 }
 
+int32_t ike_sa_init_keys(void)
+{
+	int ret = 0;
+	ike_sa_request_cmd_t qseeReq = {0};
+
+	/* Request and Response is not currently used. Added as a place holder
+	 * to enable multiple set of test keys if needed */
+	ike_sa_init_test_key_req_t req = {0};
+	ike_sa_init_test_key_rsp_t rsp = {0};
+
+	qseeReq.cmdId = QSEECOM_FSM_IKE_SA_INIT_TEST_KEYS;
+
+	memcpy((void *)&(qseeReq.req_buf), (void *)&req, sizeof(ike_sa_dec_payload_req_t));
+
+	 ret = Qsecurefsm_send_service_cmd((void *)&qseeReq,
+				sizeof(ike_sa_request_cmd_t), (void *)&rsp,
+				sizeof(ike_sa_init_test_key_rsp_t),
+				QSEECOM_FSM_IKE_SA_REQ_RSP);
+	return ret;
+}

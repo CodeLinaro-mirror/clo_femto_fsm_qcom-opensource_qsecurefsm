@@ -63,7 +63,8 @@ enum IkeSACmdId{
 	QSEECOM_FSM_IKE_SA_CMD_CHILD_SA_DEL = 0x506,
 	QSEECOM_FSM_IKE_SA_CMD_GEN_AUTH_PAYLOAD = 0x507,
 	QSEECOM_FSM_IKE_SA_CMD_ENC_PAYLOAD = 0x508,
-	QSEECOM_FSM_IKE_SA_CMD_DEC_PAYLOAD = 0x509
+	QSEECOM_FSM_IKE_SA_CMD_DEC_PAYLOAD = 0x509,
+	QSEECOM_FSM_IKE_SA_INIT_TEST_KEYS = 0x510
 };
 
 typedef enum {
@@ -279,6 +280,17 @@ typedef struct {
 	uint32_t	payload_size;
 } ike_sa_dec_payload_rsp_t;
 
+/* Initialize test keys */
+typedef struct {
+	int32_t		test_key_id;
+} ike_sa_init_test_key_req_t;
+
+/* Response to initialize test key */
+typedef struct {
+	int32_t		result;
+} ike_sa_init_test_key_rsp_t;
+
+
 typedef struct {
 	int cmdId;
 	union {
@@ -312,8 +324,6 @@ typedef struct {
 	} ret_buf;
 } ike_sa_response_cmd_t;
 
-
-
 int32_t ike_sa_gen_dh_key(ike_sa_gen_dh_key_req_t* req, ike_sa_gen_dh_key_rsp_t* rsp);
 
 int32_t ike_sa_del_dh_key(ike_sa_del_dh_key_req_t* req, ike_sa_del_dh_key_rsp_t* rsp);
@@ -334,5 +344,6 @@ int32_t ike_sa_enc_payload(ike_sa_enc_payload_req_t* req, ike_sa_enc_payload_rsp
 
 int32_t ike_sa_dec_payload(ike_sa_dec_payload_req_t* req, ike_sa_dec_payload_rsp_t* rsp);
 
+int32_t ike_sa_init_keys(void);
 #endif
 

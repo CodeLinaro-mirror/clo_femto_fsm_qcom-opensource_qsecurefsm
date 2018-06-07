@@ -49,6 +49,7 @@ QSECUREFSM Sample/Test Client app.
 #include <sys/mman.h>
 #include <getopt.h>
 #include "qsecure_ike_api.h"
+#include "qsecure_ike_sa_api.h"
 
 #define MSG_LOG fprintf
 #define LOGE(fmt, args...) MSG_LOG(stderr, fmt, ##args)
@@ -536,6 +537,23 @@ int32_t test_ike_verify_root_cert(void)
 	return ret;
 }
 
+int32_t ike_sa_test_init_keys(void)
+{
+	int ret = 0;
+
+	ret = ike_sa_init_keys();
+
+	if(!ret)
+	{
+		LOGD("\n Test Keys Initialized \n");
+	}
+	else
+	{
+		LOGD("\n Test key initialization failed \n");
+	}
+	return ret;
+}
+
 void print_menu_1(void)
 {
 	LOGD("\t-------------------------------------------------------\n");
@@ -544,6 +562,7 @@ void print_menu_1(void)
 	LOGD("\t 2 -> Use 2048 bit key\n");
 	LOGD("\t 3 -> Use 1024 bit key in Fuse\n");
 	LOGD("\t 4 -> Use 2048 bit key in Fuse\n");
+	LOGD("\t 5 -> Secure IKE key validation test cases\n");
 	LOGD("\t 0 -> Exit\n");
 	LOGD("\t-------------------------------------------------------\n");
 
@@ -575,11 +594,22 @@ void print_menu_3(void)
 	LOGD("\t-------------------------------------------------------\n");
 }
 
+void print_menu_4(void)
+{
+	LOGD("\t-------------------------------------------------------\n");
+	LOGD("\t 1 -> Provision Secure Test Keys \n");
+	LOGD("\t 0 -> Exit\n");
+	LOGD("\t-------------------------------------------------------\n");
+}
+
+
+
 int main (int argc, char *argv[])
 {
 	int ret;
 	char option, cr_ret;
 	bool key_in_fuse = false;
+        bool test_ike_sa = false;
 
 	while (1) {
 		if ((target = get_target()) == BAD_TARGET)
@@ -588,7 +618,10 @@ int main (int argc, char *argv[])
 		do {
 			print_menu_1();
 			_key = NULL;
+			key_in_fuse = false;
+			test_ike_sa = false;
 			LOGD("\t Select an option to proceed: ");
+			fflush(stdout);
 			option = fgetc(stdin);
 			cr_ret = fgetc(stdin);
 			LOGD("\nRESULTS OUTPUT\n");
@@ -615,7 +648,7 @@ int main (int argc, char *argv[])
 				break;
 			case '3':
 				if (target == FSM99XX) {
-					LOGD("Key in Fuse not supported for Trahira %c\n", option);
+					LOGD("Key in Fuse not supported on FSM99XX %c\n", option);
 				} else if (target == FSM90XX) {
 					key_in_fuse = true;
 					_key = &(_key_1024_fsm90xx);
@@ -623,18 +656,48 @@ int main (int argc, char *argv[])
 				break;
 			case '4':
 				if (target == FSM99XX) {
-					LOGD("Key in Fuse not supported for Trahira %c\n", option);
+					LOGD("Key in Fuse not supported on FSM99XX %c\n", option);
 				} else if (target == FSM90XX) {
 					key_in_fuse = true;
 					_key = &(_key_2048_fsm90xx);
+				}
+				break;
+                        case '5':
+				if (target == FSM99XX) {
+					LOGD("Secure key is not supported on FSM99XX %c\n", option);
+				} else if (target == FSM90XX) {
+					test_ike_sa = true;
 				}
 				break;
 			default:
 				LOGD("bad option %c\n", option);
 				break;
 			}
-		}while ((_key == NULL) && (key_in_fuse == false));
+		}while ((_key == NULL) && (key_in_fuse == false) && (test_ike_sa == false));
 
+		if (true == test_ike_sa){
+			do {
+				print_menu_4();
+				LOGD("\t Select an option to proceed: ");
+				fflush(stdout);
+				option = fgetc(stdin);
+				cr_ret = fgetc(stdin);
+				LOGD("\nRESULTS OUTPUT\n");
+				LOGD("************************************************\n\n");
+				LOGD("You selected option %c. \n\n", option);
+				switch(option) {
+				case '0':
+					exit(0);
+				case '1':
+					ret = ike_sa_test_init_keys();
+					break;
+				default:
+					LOGD("bad option %c\n", option);
+					break;
+				}
+				LOGD("************************************************\n\n");
+			}while (option != '0');
+		}
 		if (key_in_fuse == false) {
 			do {
 				print_menu_2();
